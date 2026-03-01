@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica — Estética, Dermatologia & Bem-Estar</title>
+    <meta name="description" content="Clínica de estética avançada com tecnologia e cuidado personalizado.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C3AE0;
+            --primary-light: #8B5CF6;
+            --pink: #EC4899;
+            --teal: #14B8A6;
+            --bg: #FAFBFF;
+            --card: #FFFFFF;
+            --text: #0F172A;
+            --text-muted: #64748B;
+            --text-dim: #94A3B8;
+            --border: rgba(0, 0, 0, 0.06);
+            --gradient: linear-gradient(135deg, var(--primary), var(--pink));
+            --gradient-soft: linear-gradient(135deg, rgba(108, 58, 224, 0.06), rgba(236, 72, 153, 0.06));
+            --font: 'Sora', -apple-system, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            width: calc(100% - 32px);
+            max-width: 1100px;
+            padding: 12px 28px;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-logo {
+            font-size: 20px;
+            font-weight: 800;
+            text-decoration: none;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--gradient);
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(108, 58, 224, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 24px rgba(108, 58, 224, 0.4);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(108, 58, 224, 0.1), transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(236, 72, 153, 0.08), transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(20, 184, 166, 0.05), transparent 60%);
+        }
+
+        .hero-shapes {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.08;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            background: var(--primary);
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 10%;
+            background: var(--pink);
+            animation-delay: 2s;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 30%;
+            background: var(--teal);
+            animation-delay: 4s;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        .hero-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 8px 18px;
+            margin-bottom: 28px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .hero-chip .emoji {
+            font-size: 16px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 68px);
+            font-weight: 800;
+            line-height: 1.08;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 0 auto 36px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-grad {
+            background: var(--gradient);
+            color: #fff;
+            padding: 16px 36px;
+            border-radius: 100px;
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-family: var(--font);
+            box-shadow: 0 6px 24px rgba(108, 58, 224, 0.3);
+        }
+
+        .btn-grad:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(108, 58, 224, 0.4);
+        }
+
+        .btn-ghost {
+            background: var(--card);
+            color: var(--text);
+            padding: 16px 36px;
+            border-radius: 100px;
+            border: 1.5px solid var(--border);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-family: var(--font);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* METRICS */
+        .metrics {
+            display: flex;
+            gap: 48px;
+            justify-content: center;
+            padding: 48px 24px 0;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-num {
+            font-size: 36px;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: var(--text-dim);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 100px 24px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            background: var(--gradient-soft);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .sec-title {
+            font-size: clamp(28px, 3.5vw, 42px);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .sec-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+            max-width: 480px;
+            line-height: 1.7;
+        }
+
+        /* SERVICES */
+        .svc-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .svc-card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 32px;
+            border: 1px solid var(--border);
+            transition: all 0.4s;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .svc-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 60px rgba(108, 58, 224, 0.08);
+            border-color: rgba(108, 58, 224, 0.15);
+        }
+
+        .svc-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 24px 24px 0 0;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .svc-card:hover::before {
+            opacity: 1;
+        }
+
+        .svc-emoji {
+            font-size: 32px;
+            margin-bottom: 16px;
+            display: block;
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-soft);
+        }
+
+        .svc-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .svc-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ABOUT */
+        .about-flex {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .about-visual {
+            flex: 0 0 380px;
+            height: 460px;
+            border-radius: 28px;
+            background: var(--gradient-soft);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            opacity: 0.15;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .pills {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            padding: 6px 14px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--card);
+        }
+
+        /* CTA */
+        .cta-block {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 64px;
+            border-radius: 32px;
+            background: var(--gradient);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-block::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(255, 255, 255, 0.15), transparent 50%);
+        }
+
+        .cta-block h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .cta-block p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .btn-white {
+            display: inline-block;
+            background: #fff;
+            color: var(--primary);
+            padding: 16px 36px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+            font-family: var(--font);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 40px 24px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        /* ANIMATIONS */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-20px) scale(1.05);
+            }
+        }
+
+        .pop {
+            opacity: 0;
+            transform: translateY(20px) scale(0.97);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .pop.in {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                width: calc(100% - 16px);
+                padding: 10px 16px;
+                top: 8px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .svc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-flex {
+                flex-direction: column;
+            }
+
+            .about-visual {
+                flex: unset;
+                width: 100%;
+                height: 240px;
+            }
+
+            .cta-block {
+                padding: 40px 24px;
+            }
+
+            .metrics {
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="#" class="nav-logo">Clínica</a>
+        <ul class="nav-links">
+            <li><a href="#services">Tratamentos</a></li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#cta">Agendar</a></li>
+        </ul>
+        <a href="https://wa.me/5511999999999" class="nav-cta">Agendar ✨</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-chip"><span class="emoji">✨</span> Hub Médico Premium</div>
+            <h1>Sua melhor versão com <span class="highlight">ciência e tecnologia</span></h1>
+            <p>Dermatologia avançada, estética personalizada e longevidade estratégica com resultados que transformam.
+            </p>
+            <div class="hero-btns">
+                <a href="https://wa.me/5511999999999" class="btn-grad">Agendar Consulta</a>
+                <a href="#services" class="btn-ghost">Ver Tratamentos</a>
+            </div>
+        </div>
+        <div class="metrics">
+            <div class="metric">
+                <div class="metric-num">15+</div>
+                <div class="metric-label">Anos de experiência</div>
+            </div>
+            <div class="metric">
+                <div class="metric-num">10K+</div>
+                <div class="metric-label">Procedimentos</div>
+            </div>
+            <div class="metric">
+                <div class="metric-num">98%</div>
+                <div class="metric-label">Satisfação</div>
+            </div>
+            <div class="metric">
+                <div class="metric-num">5★</div>
+                <div class="metric-label">Avaliação Google</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <div style="text-align: center;">
+                <span class="tag-pill">💎 Tratamentos</span>
+                <h2 class="sec-title">Protocolos personalizados</h2>
+                <p class="sec-desc" style="margin: 0 auto;">Cada protocolo nasce de avaliação médica completa.</p>
+            </div>
+            <div class="svc-grid">
+                <div class="svc-card pop">
+                    <div class="svc-emoji">💎</div>
+                    <h3>Dermatologia</h3>
+                    <p>Diagnóstico preciso e tratamento personalizado com tecnologia de ponta.</p>
+                </div>
+                <div class="svc-card pop">
+                    <div class="svc-emoji">✨</div>
+                    <h3>Estética Facial</h3>
+                    <p>Harmonização, preenchimentos e bioestimuladores com naturalidade.</p>
+                </div>
+                <div class="svc-card pop">
+                    <div class="svc-emoji">🧬</div>
+                    <h3>Longevidade</h3>
+                    <p>Biomarcadores, genômica e estratégias preventivas.</p>
+                </div>
+                <div class="svc-card pop">
+                    <div class="svc-emoji">⚡</div>
+                    <h3>Laser</h3>
+                    <p>Plataformas de última geração para rejuvenescimento e manchas.</p>
+                </div>
+                <div class="svc-card pop">
+                    <div class="svc-emoji">🌿</div>
+                    <h3>Nutrologia</h3>
+                    <p>Nutrição funcional e suplementação inteligente personalizada.</p>
+                </div>
+                <div class="svc-card pop">
+                    <div class="svc-emoji">💪</div>
+                    <h3>Corporal</h3>
+                    <p>Tratamentos não-invasivos para definição e remodelagem.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" style="background: var(--gradient-soft);">
+        <div class="container">
+            <div class="about-flex">
+                <div class="about-visual pop">Dr</div>
+                <div class="about-content pop">
+                    <span class="tag-pill">👨‍⚕️ Sobre</span>
+                    <h2 class="sec-title">Ciência com sofisticação</h2>
+                    <p class="sec-desc" style="margin-bottom: 16px;">
+                        Médico dermatologista com formação internacional, comunicador e estrategista de saúde.
+                        Visão única que integra ciência, tecnologia e cuidado humanizado.
+                    </p>
+                    <div class="pills">
+                        <span class="pill">🎓 Mestrado</span>
+                        <span class="pill">📐 MBA Gestão</span>
+                        <span class="pill">🌎 USC Extension</span>
+                        <span class="pill">🏥 Albert Einstein</span>
+                        <span class="pill">🇫🇷 Congressos Paris</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta">
+        <div class="container">
+            <div class="cta-block pop">
+                <h2>Pronto para transformar?</h2>
+                <p>Primeira consulta R$ 1.000 — procedimento no dia deduz o valor.</p>
+                <a href="https://wa.me/5511999999999" class="btn-white">Falar pelo WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Clínica — Template por GO! Orizon · <a href="https://instagram.com">Instagram</a> · <a
+                href="https://wa.me/5511999999999">WhatsApp</a></p>
+    </footer>
+
+    <script>
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.pop').forEach(el => obs.observe(el));
+    </script>
+</body>
+
+</html>
